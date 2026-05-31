@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Chariow — Produits Digitaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.fedapay.com/checkout.js?v=1.1.7"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#F4F8FF;color:#08192F;}
+.header{background:#08192F;padding:0 16px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(8,25,47,.5);}
+.logo{font-size:22px;font-weight:800;color:#fff;}.logo span{color:#F5A623;}
+.logo small{font-size:10px;font-weight:400;color:rgba(255,255,255,.4);display:block;line-height:1;letter-spacing:2px;text-transform:uppercase;}
+.cart-btn{background:#F5A623;color:#08192F;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;}
+.cart-n{background:#08192F;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.hero{background:linear-gradient(135deg,#08192F 0%,#122E5E 55%,#1A4C96 100%);padding:40px 16px 32px;text-align:center;}
+.hero-badge{display:inline-block;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.35);color:#F5A623;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-size:clamp(22px,5vw,40px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:10px;}
+.hero h1 em{font-style:normal;color:#F5A623;}
+.hero p{font-size:13px;color:rgba(255,255,255,.7);max-width:420px;margin:0 auto 20px;line-height:1.6;}
+.hero-cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.hcat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.85);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;}
+.trust{background:#fff;border-bottom:1px solid #D4E3F8;padding:12px 16px;}
+.trust-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:8px;padding:5px 10px;border-right:1px solid #D4E3F8;}
+.ti:last-child{border-right:none;}
+.ti-icon{font-size:18px;}
+.ti-text{font-size:11px;font-weight:500;color:#08192F;line-height:1.3;}
+.ti-text small{color:#6B7C93;font-weight:400;display:block;}
+.controls{background:#F4F8FF;padding:10px 16px;position:sticky;top:62px;z-index:90;border-bottom:1px solid #D4E3F8;}
+.si{position:relative;margin-bottom:10px;}
+.si input{width:100%;padding:10px 14px 10px 36px;border:1.5px solid #D4E3F8;border-radius:10px;font-size:14px;font-family:'Inter',sans-serif;background:#fff;outline:none;transition:border-color .2s;}
+.si input:focus{border-color:#2878E0;}
+.si::before{content:'🔍';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;}
+.frow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.frow::-webkit-scrollbar{display:none;}
+.ftag{background:#fff;border:1.5px solid #D4E3F8;color:#08192F;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .2s;}
+.ftag.on{background:#1351A8;border-color:#1351A8;color:#fff;}
+.ph{padding:10px 16px 6px;display:flex;align-items:center;justify-content:space-between;}
+.pc{font-size:12px;font-weight:600;color:#6B7C93;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px 100px;}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s;animation:fu .4s ease both;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(19,81,168,.12);}
+.cimg{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.cbadge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;text-transform:uppercase;}
+.bn{background:#34C759;color:#fff;}.bh{background:#FF9500;color:#fff;}.bp{background:#FF3B30;color:#fff;}
+.cbody{padding:10px 12px 12px;}
+.ccat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+.cname{font-size:13px;font-weight:700;line-height:1.3;margin-bottom:4px;color:#08192F;}
+.cdesc{font-size:11px;color:#6B7C93;line-height:1.4;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.cprice{font-size:15px;font-weight:800;color:#1351A8;}
+.cold{font-size:10px;color:#FF3B30;text-decoration:line-through;margin-left:4px;}
+.cusd{font-size:10px;color:#6B7C93;margin-bottom:8px;}
+.abtn{width:100%;background:#1351A8;color:#fff;border:none;border-radius:9px;padding:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.abtn:hover{background:#08192F;}
+/* OVERLAY + DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.on{opacity:1;pointer-events:all;}
+.drawer{position:fixed;bottom:-100%;left:0;right:0;max-height:92vh;background:#fff;z-index:300;border-radius:20px 20px 0 0;transition:bottom .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.drawer.on{bottom:0;}
+.dhandle{width:36px;height:4px;background:#E5E5EA;border-radius:2px;margin:10px auto 0;flex-shrink:0;}
+.dhead{padding:12px 20px;border-bottom:1px solid #F2F2F7;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.dtitle{font-size:16px;font-weight:700;}
+.dclose{background:#F2F2F7;border:none;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ditems{flex:1;overflow-y:auto;padding:10px 20px;}
+.ditem{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F2F2F7;}
+.demoji{font-size:30px;flex-shrink:0;}
+.dinfo{flex:1;}
+.dname{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:2px;}
+.dprice{font-size:12px;font-weight:700;color:#1351A8;}
+.qrow{display:flex;align-items:center;gap:7px;margin-top:5px;}
+.qb{background:#F2F2F7;border:none;border-radius:6px;width:24px;height:24px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.qn{font-size:13px;font-weight:700;min-width:18px;text-align:center;}
+.drm{background:none;border:none;cursor:pointer;color:#FF3B30;font-size:16px;padding:4px;flex-shrink:0;}
+.dempty{text-align:center;padding:36px 16px;color:#6B7C93;}
+.dfooter{padding:12px 20px 20px;border-top:1px solid #F2F2F7;flex-shrink:0;}
+.trow{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+.tlabel{font-size:13px;color:#6B7C93;}
+.tfcfa{font-size:21px;font-weight:800;color:#08192F;}
+.tusd{font-size:11px;color:#6B7C93;margin-bottom:12px;}
+/* FORM */
+.cform{display:none;margin-bottom:12px;background:#F4F8FF;border-radius:12px;padding:12px;}
+.cform.show{display:block;}
+.ftitle{font-size:13px;font-weight:700;margin-bottom:8px;color:#08192F;}
+.finput{width:100%;padding:10px 12px;border:1.5px solid #D4E3F8;border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;margin-bottom:7px;outline:none;background:#fff;}
+.finput:focus{border-color:#1351A8;}
+.pmethods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.popt{border:2px solid #D4E3F8;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s;background:#fff;}
+.popt.sel{border-color:#1351A8;background:#EBF3FF;}
+.picon{font-size:20px;margin-bottom:3px;}
+.pname{font-size:11px;font-weight:700;}
+.psub{font-size:9px;color:#6B7C93;}
+.paybtn{width:100%;background:#34C759;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;}
+.paybtn:disabled{background:#8E8E93;cursor:not-allowed;}
+.obtn{width:100%;background:#F5A623;color:#08192F;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:8px;}
+.wabtn{width:100%;background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;}
+/* SUCCESS */
+.smodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.smodal.show{display:flex;}
+.sbox{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;max-width:320px;width:100%;}
+.sicon{font-size:52px;margin-bottom:10px;}
+.stitle{font-size:19px;font-weight:800;margin-bottom:7px;}
+.smsg{font-size:13px;color:#6B7C93;line-height:1.5;margin-bottom:18px;}
+.sclose{width:100%;background:#1351A8;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E5EA;padding:8px 0 12px;display:flex;justify-content:space-around;z-index:50;}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:#6B7C93;cursor:pointer;}
+.bni.on{color:#1351A8;}
+.bni-icon{font-size:20px;}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-18px);background:#08192F;color:#fff;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:500;z-index:600;opacity:0;transition:all .3s;white-space:nowrap;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:400px){.grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:0 8px 100px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Chari<span>ow</span><small>Boutique Digitale</small></div>
+  <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-n" id="cartCount">0</span></button>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">⚡ Livraison instantanée</div>
+  <h1>+15 Produits <em>Digitaux</em><br>pour Réussir en Ligne</h1>
+  <p>Formations vidéo, e-books, templates et logiciels. Accès à vie après paiement.</p>
+  <div class="hero-cats">
+    <span class="hcat">🎓 Formations</span>
+    <span class="hcat">📘 E-books</span>
+    <span class="hcat">🗂️ Templates</span>
+    <span class="hcat">💻 Logiciels</span>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="ti"><span class="ti-icon">⚡</span><div class="ti-text">Livraison instantanée<small>Accès après paiement</small></div></div>
+    <div class="ti"><span class="ti-icon">💛</span><div class="ti-text">Wave & Orange Money<small>Paiement sécurisé</small></div></div>
+    <div class="ti"><span class="ti-icon">🔁</span><div class="ti-text">Garantie 7 jours<small>Satisfait ou remboursé</small></div></div>
+    <div class="ti"><span class="ti-icon">📱</span><div class="ti-text">Support WhatsApp<small>Réponse en 1h</small></div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="si"><input type="text" id="searchInput" placeholder="Rechercher un produit..." oninput="render()"></div>
+  <div class="frow" id="filters"></div>
+</div>
+
+<div class="ph"><span class="pc" id="prodCount">15 produits</span></div>
+<div class="grid" id="grid"></div>
+
+<div class="bnav">
+  <div class="bni on"><span class="bni-icon">🏠</span>Accueil</div>
+  <div class="bni" onclick="toggleCart()"><span class="bni-icon">🛒</span>Panier</div>
+  <div class="bni" onclick="openWA()"><span class="bni-icon">💬</span>WhatsApp</div>
+  <div class="bni"><span class="bni-icon">👤</span>Compte</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="dhandle"></div>
+  <div class="dhead">
+    <div class="dtitle">Mon Panier 🛒</div>
+    <button class="dclose" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="ditems" id="dItems"></div>
+  <div class="dfooter" id="dFooter" style="display:none">
+    <div class="trow"><span class="tlabel">Total</span><span class="tfcfa" id="totFcfa">0 FCFA</span></div>
+    <div class="tusd" id="totUsd">≈ 0 USD</div>
+    <div class="cform" id="cform">
+      <div class="ftitle">📋 Vos informations</div>
+      <input class="finput" type="text" id="custName" placeholder="Prénom et nom *">
+      <input class="finput" type="email" id="custEmail" placeholder="Email (pour recevoir le produit) *">
+      <input class="finput" type="tel" id="custPhone" placeholder="Numéro Wave ou Orange Money *">
+      <div class="ftitle">💳 Mode de paiement</div>
+      <div class="pmethods">
+        <div class="popt sel" id="opt-wave" onclick="selPay('wave')"><div class="picon">💛</div><div class="pname">Wave</div><div class="psub">Recommandé</div></div>
+        <div class="popt" id="opt-om" onclick="selPay('om')"><div class="picon">🟠</div><div class="pname">Orange Money</div><div class="psub">Mali</div></div>
+      </div>
+      <button class="paybtn" id="payBtn" onclick="launchPay()">⚡ Payer maintenant</button>
+    </div>
+    <button class="obtn" id="obtn" onclick="toggleForm()">✅ Commander & Payer</button>
+    <button class="wabtn" onclick="orderWA()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander via WhatsApp
+    </button>
+  </div>
+</div>
+
+<div class="smodal" id="smodal">
+  <div class="sbox">
+    <div class="sicon">🎉</div>
+    <div class="stitle">Paiement réussi !</div>
+    <div class="smsg">Merci pour votre achat ! Vous recevrez votre produit digital par email et WhatsApp dans les prochaines minutes.</div>
+    <button class="sclose" onclick="document.getElementById('smodal').classList.remove('show')">Continuer mes achats</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RATE=600;
+// ⚠️ REMPLACE PAR TA CLÉ FEDAPAY (fedapay.com > Paramètres > API Keys)
+const FEDA_KEY='pk_sandbox_XXXXXXXXXXXXXXXX';
+let selPayMethod='wave', formOpen=false;
+
+const cats=[{id:'tous',l:'🌐 Tous'},{id:'formation',l:'🎓 Formations'},{id:'ebook',l:'📘 E-books'},{id:'template',l:'🗂️ Templates'},{id:'logiciel',l:'💻 Logiciels'}];
+const cc={formation:{bg:'#EBF3FF',c:'#1351A8'},ebook:{bg:'#EDFFF5',c:'#1A8C4E'},template:{bg:'#FFF8EB',c:'#B07208'},logiciel:{bg:'#F3EEFF',c:'#6B2FD9'}};
+const products=[
+  {id:1,cat:'formation',e:'🌾',n:'Comment Obtenir un Financement Agricole',d:'5 modules vidéo complets. Scripts, ressources et outils inclus.',p:10000,t:'hot',bg:'#EBF3FF'},
+  {id:2,cat:'formation',e:'📱',n:'Lancer son Business en Ligne',d:'De zéro à ta première vente. E-commerce et marketing digital.',p:15000,t:'new',bg:'#EBF3FF'},
+  {id:3,cat:'formation',e:'📊',n:'Excel pour les Entrepreneurs',d:'Tableaux financiers, budgets et rapports professionnels.',p:8000,t:'',bg:'#EBF3FF'},
+  {id:4,cat:'formation',e:'🎨',n:'Canva Pro — Design Graphique',d:'Créer des visuels professionnels sans être graphiste.',p:12000,t:'promo',op:18000,bg:'#EBF3FF'},
+  {id:5,cat:'ebook',e:'📖',n:'Guide Embouche Bovine',d:'Techniques, coûts et rentabilité de l\'élevage intensif bovin.',p:3500,t:'',bg:'#EDFFF5'},
+  {id:6,cat:'ebook',e:'💰',n:'50 Idées de Business en Afrique',d:'Idées testées avec guide de démarrage inclus.',p:5000,t:'hot',bg:'#EDFFF5'},
+  {id:7,cat:'ebook',e:'📋',n:'Rédiger un Business Plan Gagnant',d:'Modèle complet pour convaincre les banques.',p:4000,t:'new',bg:'#EDFFF5'},
+  {id:8,cat:'template',e:'📄',n:'Pack CV Professionnel (10 modèles)',d:'10 templates Word & Canva modifiables.',p:2500,t:'',bg:'#FFF8EB'},
+  {id:9,cat:'template',e:'📊',n:'Business Plan Agricole Excel+Word',d:'Template complet prêt à remplir.',p:5000,t:'hot',bg:'#FFF8EB'},
+  {id:10,cat:'template',e:'🎨',n:'Pack Social Media 50 visuels',d:'50 templates Canva pour Facebook et WhatsApp.',p:3000,t:'new',bg:'#FFF8EB'},
+  {id:11,cat:'template',e:'📑',n:'Contrats & Documents Juridiques',d:'10 modèles de contrats pour le Mali.',p:4500,t:'',bg:'#FFF8EB'},
+  {id:12,cat:'logiciel',e:'💻',n:'Duolingo Premium — 1 an',d:'Apprenez l\'anglais ou le français. Accès 12 mois.',p:6000,t:'hot',bg:'#F3EEFF'},
+  {id:13,cat:'logiciel',e:'☁️',n:'Microsoft 365 Personnel — 1 an',d:'Word, Excel, PowerPoint. Licence officielle.',p:18000,t:'',bg:'#F3EEFF'},
+  {id:14,cat:'logiciel',e:'🎬',n:'CapCut Pro — 6 mois',d:'Montage vidéo professionnel sans filigrane.',p:7500,t:'new',bg:'#F3EEFF'},
+  {id:15,cat:'logiciel',e:'🔒',n:'VPN Premium — 1 an',d:'Navigation sécurisée. Accès aux contenus bloqués.',p:5000,t:'promo',op:8000,bg:'#F3EEFF'},
+];
+let cart=[],af='tous',s='';
+
+const fEl=document.getElementById('filters');
+cats.forEach(c=>{const b=document.createElement('button');b.className='ftag'+(c.id==='tous'?' on':'');b.textContent=c.l;b.onclick=()=>{af=c.id;document.querySelectorAll('.ftag').forEach(x=>x.classList.remove('on'));b.classList.add('on');render();};fEl.appendChild(b);});
+document.getElementById('searchInput').addEventListener('input',e=>{s=e.target.value.toLowerCase();render();});
+
+function render(){
+  const list=products.filter(p=>(af==='tous'||p.cat===af)&&(!s||p.n.toLowerCase().includes(s)||p.d.toLowerCase().includes(s)));
+  document.getElementById('prodCount').textContent=list.length+' produit'+(list.length>1?'s':'');
+  const g=document.getElementById('grid');
+  if(!list.length){g.innerHTML='<div style="padding:40px 16px;text-align:center;color:#6B7C93;grid-column:1/-1;">Aucun produit trouvé.</div>';return;}
+  g.innerHTML=list.map((p,i)=>{
+    const col=cc[p.cat]||{bg:'#EBF3FF',c:'#1351A8'};
+    const badge=p.t==='new'?'<span class="cbadge bn">Nouveau</span>':p.t==='hot'?'<span class="cbadge bh">🔥 Top</span>':p.t==='promo'?'<span class="cbadge bp">Promo</span>':'';
+    const co=cats.find(c=>c.id===p.cat);
+    return `<div class="card" style="animation-delay:${i*.04}s">
+      <div class="cimg" style="background:${p.bg}">${badge}${p.e}</div>
+      <div class="cbody">
+        <div class="ccat" style="color:${col.c}">${co?co.l:''}</div>
+        <div class="cname">${p.n}</div>
+        <div class="cdesc">${p.d}</div>
+        <div class="cprice">${p.p.toLocaleString('fr-FR')} FCFA${p.op?` <span class="cold">${p.op.toLocaleString('fr-FR')}</span>`:''}</div>
+        <div class="cusd">≈ ${(p.p/RATE).toFixed(1)} USD</div>
+        <button class="abtn" onclick="addCart(${p.id})">+ Ajouter au panier</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updCart();showToast('✅ '+p.n.substring(0,28)+'... ajouté !');
+}
+function updCart(){
+  const tot=cart.reduce((s,i)=>s+i.p*i.qty,0);
+  const cnt=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=cnt;
+  const di=document.getElementById('dItems'),df=document.getElementById('dFooter');
+  if(!cart.length){di.innerHTML='<div class="dempty"><div style="font-size:40px;margin-bottom:8px;">🛒</div><p>Panier vide.<br>Ajoutez des produits !</p></div>';df.style.display='none';return;}
+  di.innerHTML=cart.map(it=>`<div class="ditem"><div class="demoji">${it.e}</div><div class="dinfo"><div class="dname">${it.n}</div><div class="dprice">${(it.p*it.qty).toLocaleString('fr-FR')} FCFA</div><div class="qrow"><button class="qb" onclick="chQty(${it.id},-1)">−</button><span class="qn">${it.qty}</span><button class="qb" onclick="chQty(${it.id},1)">+</button></div></div><button class="drm" onclick="rmItem(${it.id})">🗑</button></div>`).join('');
+  df.style.display='block';
+  document.getElementById('totFcfa').textContent=tot.toLocaleString('fr-FR')+' FCFA';
+  document.getElementById('totUsd').textContent='≈ '+(tot/RATE).toFixed(1)+' USD';
+}
+function chQty(id,d){const it=cart.find(i=>i.id===id);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.id!==id);updCart();}
+function rmItem(id){cart=cart.filter(i=>i.id!==id);updCart();}
+function toggleCart(){document.getElementById('drawer').classList.toggle('on');document.getElementById('overlay').classList.toggle('on');}
+function toggleForm(){formOpen=!formOpen;document.getElementById('cform').classList.toggle('show',formOpen);document.getElementById('obtn').style.display=formOpen?'none':'block';}
+function selPay(m){selPayMethod=m;document.getElementById('opt-wave').classList.toggle('sel',m==='wave');document.getElementById('opt-om').classList.toggle('sel',m==='om');}
+function launchPay(){
+  const name=document.getElementById('custName').value.trim();
+  const email=document.getElementById('custEmail').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  if(!name||!email||!phone){showToast('⚠️ Remplis tous les champs !');return;}
+  if(!email.includes('@')){showToast('⚠️ Email invalide !');return;}
+  const tot=cart.reduce((s,i)=>s+i.p*i.qty,0);
+  const desc=cart.map(i=>i.n).join(', ').substring(0,100);
+  const btn=document.getElementById('payBtn');
+  btn.disabled=true;btn.textContent='⏳ Connexion...';
+  try{
+    FedaPay.init({
+      public_key:FEDA_KEY,
+      transaction:{amount:tot,description:'Chariow — '+desc,currency:{iso:'XOF'}},
+      customer:{firstname:name.split(' ')[0]||name,lastname:name.split(' ').slice(1).join(' ')||'.',email:email,phone_number:{number:phone,country:'ML'}},
+      onComplete:function(obj){
+        btn.disabled=false;btn.textContent='⚡ Payer maintenant';
+        if(obj.reason==='dialog.complete'){cart=[];updCart();toggleCart();document.getElementById('smodal').classList.add('show');}
+      }
+    }).open();
+  }catch(e){btn.disabled=false;btn.textContent='⚡ Payer maintenant';showToast('⚠️ Configure ta clé FedaPay d\'abord !');}
+}
+function orderWA(){
+  if(!cart.length)return;
+  const lines=cart.map(i=>`• ${i.n} x${i.qty} = ${(i.p*i.qty).toLocaleString('fr-FR')} FCFA`).join('\n');
+  const tot=cart.reduce((s,i)=>s+i.p*i.qty,0);
+  window.open(`https://wa.me/22361145955?text=${encodeURIComponent('Bonjour Chariow ! 👋\n\nJe veux commander :\n'+lines+'\n\nTotal : '+tot.toLocaleString('fr-FR')+' FCFA\n\nMerci !')}`, '_blank');
+}
+function openWA(){window.open('https://wa.me/22361145955','_blank');}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2500);}
+render();updCart();
+</script>
+</body>
+</html>
